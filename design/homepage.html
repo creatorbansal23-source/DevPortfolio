@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepak Bansal · Senior Software Engineer</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7FBFD; --surface:#FFFFFF; --sky:#E5F1FE; --mint:#DFF5F1; --blush:#FFEDE8;
+  --ink:#12324A; --muted:#456075; --line:#C9DCE8; --control:#5C788D;
+  --blue:#0B5FD0; --blue-strong:#084BA6; --teal:#007A78; --coral:#B83A24;
+  --bright-blue:#3B9BFF; --bright-teal:#17C3B2; --bright-coral:#FF7A62;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r-s:8px; --r-l:16px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:background-color .15s,color .15s,border-color .15s}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);overflow-wrap:break-word}
+section[id]{scroll-margin-top:var(--s8)}
+.wrap{max-width:1168px;margin:0 auto;padding:0 var(--s4)}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+h1{font-size:clamp(40px,7vw,72px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:var(--s6)}
+h3{font-size:20px;font-weight:600}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue-strong)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--s4);top:var(--s2);z-index:9;background:var(--surface);padding:var(--s3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s5);border-radius:var(--r-s);border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 16px var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue-strong);color:#fff}
+.btn.alt{background:var(--surface);color:var(--blue)}.btn.alt:hover{background:var(--sky);color:var(--blue-strong)}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--s8);gap:var(--s4)}
+.brand{font:700 18px var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:var(--s2)}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--bright-teal)}
+nav{display:flex;align-items:center;gap:var(--s5)}
+nav a:not(.btn){display:none;color:var(--ink);text-decoration:none;padding:var(--s2) 0}
+section{padding:var(--s8) 0}
+.hero{padding:var(--s6) 0 var(--s8);background:linear-gradient(160deg,var(--sky),var(--paper) 55%,var(--mint))}
+.hero .wrap{display:grid;gap:var(--s6)}
+.role{font:600 20px/1.4 var(--display);color:var(--teal);margin:var(--s3) 0 var(--s4)}
+.lead{font-size:18px;color:var(--muted);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s5) 0 var(--s4)}
+.meta{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s5)}
+.now{border-top:6px solid var(--bright-teal);align-self:center}
+.tag{display:inline-block;background:var(--blush);color:var(--coral);border-radius:var(--r-s);padding:var(--s1) var(--s3);font-weight:600;font-size:14px;margin-bottom:var(--s4)}
+.now ul{list-style:none;border-top:1px solid var(--line);margin-top:var(--s4);padding-top:var(--s4)}
+.now li{display:flex;justify-content:space-between;gap:var(--s4);font-size:14px;padding:var(--s1) 0}
+.stats{background:var(--mint);padding:var(--s7) 0}
+.stats dl{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5)}
+.stats dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-left:4px solid var(--bright-teal);padding-left:var(--s4)}
+.stats dd{font:700 clamp(28px,5vw,48px)/1.1 var(--display);color:var(--teal);font-variant-numeric:tabular-nums}
+.stats dt{font-size:14px;margin-top:var(--s2)}
+.grid{display:grid;gap:var(--s5)}
+.project{display:flex;flex-direction:column;gap:var(--s3)}
+.project p{color:var(--muted)}
+.stack{font-size:14px;color:var(--teal);font-weight:600}
+.project a{margin-top:auto;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.lead-project{border-color:var(--bright-blue);border-width:2px}
+.flow{list-style:none;display:grid;gap:var(--s5);counter-reset:f;margin:var(--s3) 0}
+.flow li{position:relative;background:var(--sky);border-radius:var(--r-s);padding:var(--s3) var(--s4);font-weight:600;font-size:14px}
+.flow li+li::before{content:"↓";position:absolute;top:calc(var(--s5) * -1);left:var(--s4);color:var(--blue);line-height:var(--s5)}
+.job{display:grid;gap:var(--s3);padding:var(--s6) 0;border-top:1px solid var(--line)}
+.job ul{padding-left:var(--s5);max-width:72ch}.job li{margin-bottom:var(--s2)}.job li::marker{color:var(--bright-blue)}
+.edu{border-top:1px solid var(--line);padding-top:var(--s5);color:var(--muted)}
+.skills{background:var(--sky)}
+.skills .grid div{border-top:4px solid var(--bright-blue);padding-top:var(--s4)}
+.skills p{margin-top:var(--s2)}
+.contact .wrap{display:grid;gap:var(--s7)}
+form{display:grid;gap:var(--s4)}
+label{display:grid;gap:var(--s2);font-weight:600}
+input,textarea{width:100%;min-height:44px;padding:var(--s3);border:1px solid var(--control);border-radius:var(--r-s);font:400 16px var(--body);color:var(--ink);background:var(--surface)}
+.direct{display:grid;gap:var(--s3);margin-top:var(--s5);align-content:start}
+.direct a{display:inline-block;min-height:44px}
+footer{background:var(--mint);padding:var(--s6) 0;font-size:14px}
+@media (min-width:768px){
+  .wrap{padding:0 var(--s6)}
+  nav a:not(.btn){display:inline}
+  section{padding:var(--s9) 0}
+  .hero{padding:var(--s8) 0 var(--s9)}
+  .stats{padding:var(--s7) 0}
+  .stats dl{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:repeat(2,1fr)}
+  .lead-project{grid-column:1/-1}
+  .flow{grid-template-columns:repeat(4,1fr)}
+  .flow li+li::before{content:"→";top:50%;transform:translateY(-50%);left:calc(var(--s5) * -1);width:var(--s5);text-align:center}
+  .job{grid-template-columns:240px 1fr;gap:var(--s6)}
+}
+@media (min-width:1024px){
+  .hero .wrap{grid-template-columns:7fr 5fr;gap:var(--s8)}
+  .contact .wrap{grid-template-columns:5fr 7fr}
+  .four{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#main"><i aria-hidden="true"></i>Deepak Bansal</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+    <a class="btn" href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Deepak Bansal</h1>
+    <p class="role">Senior Software Engineer</p>
+    <p class="lead">Backend systems, Azure cloud and AI-enabled automation. 4+ years building web and backend systems in C# and .NET.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Contact me</a>
+      <a class="btn alt" href="#projects">See projects</a>
+    </div>
+    <p class="meta">New Delhi, India</p>
+  </div>
+  <aside class="card now" aria-label="Current role">
+    <span class="tag">Now</span>
+    <h3>Bitniti, remote</h3>
+    <p>Full Stack Developer, AI integrations with .NET and Azure. Since March 2026.</p>
+    <ul>
+      <li><span>Hackathon Winner, Coforge</span><span>Dec 2024</span></li>
+      <li><span>Collaborator Award, Coforge</span><span>Mar 2025</span></li>
+      <li><span>PAT On The Back Award, Coforge</span><span>Sep 2025</span></li>
+    </ul>
+  </aside>
+</div></section>
+
+<section class="stats" aria-label="Impact"><div class="wrap">
+  <dl>
+    <div><dt>Backend throughput improved</dt><dd>+40%</dd></div>
+    <div><dt>Uptime target contributed to</dt><dd>99.9%</dd></div>
+    <div><dt>End users on production REST APIs</dt><dd>10,000+</dd></div>
+    <div><dt>Tech debt reduced with SonarQube</dt><dd>25%</dd></div>
+  </dl>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid two">
+    <article class="card project lead-project">
+      <h3>Smart Grievance Redressal System</h3>
+      <p>A .NET 8 Azure Worker Service that processes customer complaints in real time.</p>
+      <ol class="flow" aria-label="Processing pipeline">
+        <li>Complaint arrives on Service Bus</li>
+        <li>Sentiment, classification and GPT summary</li>
+        <li>Saved to Cosmos DB</li>
+        <li>Notification sent by Mailgun</li>
+      </ol>
+      <p class="stack">.NET 8, Azure Service Bus, Cosmos DB, HuggingFace, OpenAI</p>
+      <a href="https://github.com/creatorbansal23-source/bs-complaints">View code</a>
+    </article>
+    <article class="card project">
+      <h3>DiagramAI</h3>
+      <p>Turns natural language into architecture diagrams.</p>
+      <p class="stack">Python, AI, Visualization</p>
+      <a href="https://github.com/creatorbansal23-source/DiagramAI" aria-label="View DiagramAI code">View code</a>
+    </article>
+    <article class="card project">
+      <h3>Budget Planner</h3>
+      <p>Tracks expenses, categorises spend and projects monthly budgets.</p>
+      <p class="stack">TypeScript, React, Charts</p>
+      <a href="https://github.com/creatorbansal23-source/budget-planner" aria-label="View Budget Planner code">View code</a>
+    </article>
+    <article class="card project">
+      <h3>Car Damage Estimator v2</h3>
+      <p>Classifies and quantifies vehicle damage from photographs.</p>
+      <p class="stack">HTML, Computer Vision, Web</p>
+    </article>
+    <article class="card project">
+      <h3>DevPortfolio</h3>
+      <p>This site: an engineering portfolio built with React.</p>
+      <p class="stack">React, FastAPI</p>
+      <a href="https://github.com/creatorbansal23-source/DevPortfolio" aria-label="View DevPortfolio code">View code</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <article class="job">
+    <div><h3>Bitniti</h3><p class="meta">Mar 2026 to present, remote</p></div>
+    <div><h3>Full Stack Developer, AI Integrations .NET and Azure</h3><ul>
+      <li>Built AI-powered .NET 8 microservices for insurance claims automation: vehicle damage estimation, diary summarisation and email classification using Azure OpenAI and Ollama.</li>
+      <li>Architected dual-provider LLM pipelines with swappable Azure OpenAI (cloud) and Ollama (on-premise) backends, meeting enterprise privacy and cost requirements.</li>
+      <li>Developed secure multi-tenant REST APIs with JWT auth, role-based authorisation, tier enforcement, EF Core and Swagger documentation.</li>
+      <li>Engineered reliable structured AI outputs using prompt engineering, JSON validation and hallucination prevention across high-volume claims workflows.</li>
+    </ul></div>
+  </article>
+  <article class="job">
+    <div><h3>Coforge</h3><p class="meta">Jul 2024 to Mar 2026, Greater Noida</p></div>
+    <div><h3>Senior Software Engineer</h3><ul>
+      <li>Architected ASP.NET Core REST APIs and microservices, improving backend throughput by 40% and reducing latency.</li>
+      <li>Led SonarQube adoption across .NET and React codebases, reducing technical debt by 25%.</li>
+      <li>Automated business workflows with background services and integration-driven processing.</li>
+      <li>Partnered with UK-based product teams in Agile sprints to ship housing-sector applications.</li>
+    </ul></div>
+  </article>
+  <article class="job">
+    <div><h3>Coforge</h3><p class="meta">Nov 2021 to Jul 2024, Greater Noida</p></div>
+    <div><h3>Software Engineer</h3><ul>
+      <li>Developed and maintained C# and ASP.NET Core modules for high-load applications, contributing to 99.9% uptime targets.</li>
+      <li>Delivered REST APIs used by 10,000+ end users across several UK housing portals.</li>
+      <li>Worked with frontend teams to tighten API contracts and improve responsiveness.</li>
+    </ul></div>
+  </article>
+  <p class="edu">B.Tech, Electrical, Electronics and Communications Engineering, SRMS CET Bareilly, 2020</p>
+</div></section>
+
+<section id="skills" class="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="grid two four">
+    <div><h3>Languages and frameworks</h3><p>C#, .NET Core, ASP.NET Core, REST APIs, Microservices, React, JavaScript, TypeScript</p></div>
+    <div><h3>Cloud and data</h3><p>Azure App Services, Azure Functions, Blob Storage, Application Insights, Service Bus, Cosmos DB, SQL</p></div>
+    <div><h3>AI and automation</h3><p>Copilot Studio, Microsoft AI Foundry, Bot Services, Workflow Automation</p></div>
+    <div><h3>Tools and practices</h3><p>Git, Visual Studio, Postman, SonarQube, xUnit, MSTest, Agile and Scrum, CI/CD</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div>
+    <h2>Get in touch</h2>
+    <p class="lead">Tell me about the role or project.</p>
+    <div class="direct">
+      <a href="mailto:deepak23bansal1997@gmail.com">deepak23bansal1997@gmail.com</a>
+      <a href="https://github.com/creatorbansal23-source">GitHub profile</a>
+    </div>
+  </div>
+  <form class="card" onsubmit="return false">
+    <label>Name <input name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    <label>Subject (optional) <input name="subject" maxlength="160"></label>
+    <label>Message <textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+    <p class="meta">Mockup: this form does not send anything.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Deepak Bansal</div></footer>
+</body>
+</html>

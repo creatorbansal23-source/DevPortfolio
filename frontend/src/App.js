@@ -1,118 +1,179 @@
 import React, { useEffect, useRef } from 'react';
-import './App.css';
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import ContinueWatchingRail from './components/ContinueWatchingRail';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
 import Contact from './components/Contact';
-import IntroOverlay from './components/IntroOverlay';
+import Constellation from './components/Constellation';
+import Count from './components/Count';
+import Words from './components/Words';
+import profile from './profile.json';
+
+const SKILL_NAMES = profile.skills.flatMap((s) => s.items.split(', '));
+const PIPELINE = profile.projects.find((p) => p.flow);
+
+function Project({ project }) {
+  const { name, summary, stack, url, site, flow } = project;
+  return (
+    <article className={`card project reveal${flow ? ' lead-project' : ''}`}>
+      <h3>{name}</h3>
+      <p>{summary}</p>
+      <p className="stack">{stack}</p>
+      {url && <a href={url} aria-label={`View ${name} code`}>View code</a>}
+      {site && <a href={site} aria-label={`Visit the ${name} site`}>Visit the site</a>}
+    </article>
+  );
+}
 
 export default function App() {
-  const videoRef = useRef(null);
-  const prevXRef = useRef(0);
-  const targetTimeRef = useRef(0);
-  const rafRef = useRef(null);
+  const canvas = useRef(null);
+
+  // The 3D code loads after the text, so it never delays the page.
+  useEffect(() => {
+    let stop = () => {};
+    let gone = false;
+    import('./three/particles')
+      .then((m) => { if (!gone) stop = m.startParticles(canvas.current); })
+      .catch(() => {});
+    return () => { gone = true; stop(); };
+  }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const flushSeek = () => {
-      rafRef.current = null;
-      if (!video.duration) return;
-      const target = targetTimeRef.current;
-      // Only seek when there's a meaningful difference
-      if (Math.abs(video.currentTime - target) > 0.03) {
-        video.currentTime = target;
-      }
-    };
-
-    const handleMouseMove = (e) => {
-      if (!video.duration) return;
-
-      if (prevXRef.current === 0) {
-        prevXRef.current = e.clientX;
-        return;
-      }
-
-      const delta = e.clientX - prevXRef.current;
-      // Prevent massive jumps when cursor leaves and re-enters the window
-      if (Math.abs(delta) > 250) {
-        prevXRef.current = e.clientX;
-        return;
-      }
-      prevXRef.current = e.clientX;
-
-      const sensitivity = 2.5;
-      const timeOffset = (delta / window.innerWidth) * sensitivity * video.duration;
-      let newTarget = targetTimeRef.current + timeOffset;
-      newTarget = Math.max(0, Math.min(newTarget, video.duration));
-      targetTimeRef.current = newTarget;
-
-      // Batch seeks to once-per-frame via rAF
-      if (!rafRef.current) {
-        rafRef.current = requestAnimationFrame(flushSeek);
-      }
-    };
-
-    const handleMouseLeave = () => {
-      prevXRef.current = 0;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseleave', handleMouseLeave);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    // Two observers: show just inside the viewport, reset only once well outside it,
+    // so the 32px hidden offset can't flip an element back and forth at an edge.
+    const show = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e) => e.target.classList.remove('waiting', 'above'));
+    }, { rootMargin: '0px 0px -10% 0px' });
+    const reset = new IntersectionObserver((entries) => {
+      entries.filter((e) => !e.isIntersecting).forEach((e) => {
+        e.target.classList.toggle('above', e.boundingClientRect.top < 0);
+        e.target.classList.add('waiting');
+      });
+    }, { rootMargin: '64px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => {
+      el.classList.add('waiting');
+      show.observe(el);
+      reset.observe(el);
+    });
+    return () => { show.disconnect(); reset.disconnect(); };
   }, []);
 
   return (
-    <div className="grain min-h-screen bg-ink text-white selection:bg-accent relative overflow-x-hidden">
-      {/* Global Background Video (scrubbed by mouse movement) */}
-      <video
-        ref={videoRef}
-        muted
-        playsInline
-        preload="auto"
-        className="fixed inset-0 w-full h-full object-cover z-0"
-        style={{ objectPosition: '70% center' }}
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4"
-      />
+    <>
+      <canvas ref={canvas} className="field" aria-hidden="true" />
+      <a className="skip" href="#main">Skip to content</a>
+      <header>
+        <div className="wrap">
+          <a className="brand" href="#main">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M3 12h5l2-6 4 12 2-6h5" /></svg>
+            {profile.name}
+          </a>
+          <nav aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#freelance">Freelance</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a className="btn" href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
 
-      {/* Global dark gradient over video backdrop for readability */}
-      <div className="fixed inset-0 bg-gradient-to-br from-ink/90 via-ink/65 to-ink lg:from-ink/75 lg:via-ink/45 lg:to-ink pointer-events-none z-10" />
+      <main id="main">
+        <section className="hero">
+          <div className="wrap">
+            <div className="col">
+              <h1><Words text={profile.name} /></h1>
+              <p className="role">{profile.title}</p>
+              <a className="btn" href="#contact">Contact me</a>
+              <ul className="index" aria-label="Projects">
+                {profile.projects.map((p, i) => (
+                  <li key={p.name} style={{ '--i': i }}><a href="#projects"><span>{p.name}</span><small>{p.stack.split(', ').slice(0, 2).join(' / ')}</small></a></li>
+                ))}
+              </ul>
+            </div>
+            <div className="col info">
+              <h2>[about]</h2>
+              <p>{profile.summary}</p>
+              <h2>[now]</h2>
+              <p><strong>{profile.current.company}.</strong> {profile.current.role}</p>
+              <h2>[awards]</h2>
+              <ul>{profile.awards.map((a) => <li key={a.name}>{a.name}, {a.date}</li>)}</ul>
+              <h2>[connect]</h2>
+              <p><a href={`mailto:${profile.email}`}>{profile.email}</a><br /><a href={profile.github}>GitHub profile</a></p>
+            </div>
+          </div>
+        </section>
 
-      {/* Global decorative grid */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 opacity-[0.05] pointer-events-none z-10"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
+        <section id="pipeline" className="pipeline">
+          <div className="wrap">
+            <h2 className="reveal words"><Words text="From complaint to notification" /></h2>
+            <p className="meta">How the {PIPELINE.name} works</p>
+            <ol>{PIPELINE.flow.map((step, i) => <li className="reveal" style={{ '--i': i }} key={step}>{step}</li>)}</ol>
+          </div>
+        </section>
 
-      {/* Scrollable portfolio contents */}
-      <div className="relative z-20">
-        <IntroOverlay />
-        <Nav />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <ContinueWatchingRail />
-          <Projects />
-          <Experience />
-          <Contact />
-        </main>
-      </div>
-    </div>
+        <section className="stats" aria-label="Impact">
+          <div className="wrap reveal">
+            <dl>
+              {profile.stats.map((s) => <div key={s.label}><dt>{s.label}</dt><dd><Count value={s.value} /></dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        <section id="projects">
+          <div className="wrap">
+            <h2 className="reveal words"><Words text="Projects" /></h2>
+            <div className="grid two">
+              {profile.projects.map((p) => <Project key={p.name} project={p} />)}
+            </div>
+          </div>
+        </section>
+
+        <section id="freelance">
+          <div className="wrap">
+            <h2 className="reveal words"><Words text="Freelance" /></h2>
+            {profile.freelance.map((job) => (
+              <article className="job reveal" key={job.client}>
+                <div><h3>{job.client}</h3><p className="meta">{job.status}</p></div>
+                <div>
+                  <h3>{job.title}</h3>
+                  <p>{job.summary}</p>
+                  <p className="meta">{job.stack}</p>
+                  {job.url && <a href={job.url}>Visit the site</a>}
+                </div>
+              </article>
+            ))}
+            <a className="btn" href="#contact">Hire me for a project</a>
+          </div>
+        </section>
+
+        <section id="experience">
+          <div className="wrap">
+            <h2 className="reveal words"><Words text="Experience" /></h2>
+            {profile.experience.map((job) => (
+              <article className="job reveal" key={job.period}>
+                <div><h3>{job.company}</h3><p className="meta">{job.period}</p></div>
+                <div>
+                  <h3>{job.title}</h3>
+                  <ul>{job.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                </div>
+              </article>
+            ))}
+            <p className="edu">{profile.education}</p>
+          </div>
+        </section>
+
+        <section id="skills" className="skills">
+          <div className="wrap">
+            <h2 className="reveal words"><Words text="Skills" /></h2>
+            <Constellation names={SKILL_NAMES} />
+            <div className="grid two four">
+              {profile.skills.map((s) => <div key={s.group}><h3>{s.group}</h3><p>{s.items}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <Contact email={profile.email} github={profile.github} formKey={profile.web3formsKey} />
+      </main>
+
+      <footer><div className="wrap">© {new Date().getFullYear()} {profile.name}</div></footer>
+    </>
   );
 }
