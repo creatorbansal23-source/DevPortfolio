@@ -1,0 +1,85 @@
+{
+  "name": "Deepak Bansal",
+  "title": "Senior Software Engineer",
+  "summary": "Backend systems, Azure cloud and AI-enabled automation. 4+ years building web and backend systems in C# and .NET.",
+  "location": "New Delhi, India",
+  "email": "deepak23bansal1997@gmail.com",
+  "web3formsKey": "",
+  "github": "https://github.com/creatorbansal23-source",
+  "current": { "company": "Bitniti, remote", "role": "Full Stack Developer, AI integrations with .NET and Azure. Since March 2026." },
+  "awards": [
+    { "name": "Hackathon Winner, Coforge", "date": "Dec 2024" },
+    { "name": "Collaborator Award, Coforge", "date": "Mar 2025" },
+    { "name": "PAT On The Back Award, Coforge", "date": "Sep 2025" }
+  ],
+  "stats": [
+    { "value": "+40%", "label": "Backend throughput improved" },
+    { "value": "99.9%", "label": "Uptime target contributed to" },
+    { "value": "10,000+", "label": "End users on production REST APIs" },
+    { "value": "25%", "label": "Tech debt reduced with SonarQube" }
+  ],
+  "projects": [
+    {
+      "name": "Smart Grievance Redressal System",
+      "summary": "A .NET 8 Azure Worker Service that processes customer complaints in real time.",
+      "stack": ".NET 8, Azure Service Bus, Cosmos DB, HuggingFace, OpenAI",
+      "url": "https://github.com/creatorbansal23-source/bs-complaints",
+      "flow": ["Complaint arrives on Service Bus", "Sentiment, classification and GPT summary", "Saved to Cosmos DB", "Notification sent by Mailgun"]
+    },
+    { "name": "ChemistDesk", "summary": "Gives independent pharmacies in Uttar Pradesh a public page with licence, pharmacist and stock details. Owners update stock over WhatsApp.", "stack": "Next.js, Neon Postgres, Cloudflare Workers", "site": "https://chemistdesk.in" },
+    { "name": "Ingrid", "summary": "A food scanner app that will explain packaged-food ingredients in plain language and score them against your own diet and allergies.", "stack": "Mobile app, In development" },
+    { "name": "DiagramAI", "summary": "Turns natural language into architecture diagrams.", "stack": "Python, AI, Visualization", "url": "https://github.com/creatorbansal23-source/DiagramAI" },
+    { "name": "Budget Planner", "summary": "Tracks expenses, categorises spend and projects monthly budgets.", "stack": "TypeScript, React, Charts", "url": "https://github.com/creatorbansal23-source/budget-planner" },
+    { "name": "Car Damage Estimator v2", "summary": "Classifies and quantifies vehicle damage from photographs.", "stack": "HTML, Computer Vision, Web" },
+    { "name": "DevPortfolio", "summary": "This site: an engineering portfolio built with React.", "stack": "React, Three.js", "url": "https://github.com/creatorbansal23-source/DevPortfolio" }
+  ],
+  "freelance": [
+    {
+      "client": "Event decorator in Lucknow, India", "status": "In development",
+      "title": "Portfolio website",
+      "summary": "A showcase of the decorator's work by occasion, with a filterable photo gallery, a page for each of six services and enquiries over WhatsApp.",
+      "stack": "HTML, CSS, JavaScript"
+    },
+    {
+      "client": "Salon in New Jersey, USA", "status": "In development",
+      "title": "Service availability web app",
+      "summary": "A mobile web app where customers check which branch offers a service today or tomorrow, then call, get directions or send an enquiry. Staff update availability from an admin page on their phone.",
+      "stack": "JavaScript, Cloudflare Workers, D1, Turnstile"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Bitniti", "period": "Mar 2026 to present, remote", "title": "Full Stack Developer, AI Integrations .NET and Azure",
+      "highlights": [
+        "Built AI-powered .NET 8 microservices for insurance claims automation: vehicle damage estimation, diary summarisation and email classification using Azure OpenAI and Ollama.",
+        "Architected dual-provider LLM pipelines with swappable Azure OpenAI (cloud) and Ollama (on-premise) backends, meeting enterprise privacy and cost requirements.",
+        "Developed secure multi-tenant REST APIs with JWT auth, role-based authorisation, tier enforcement, EF Core and Swagger documentation.",
+        "Engineered reliable structured AI outputs using prompt engineering, JSON validation and hallucination prevention across high-volume claims workflows."
+      ]
+    },
+    {
+      "company": "Coforge", "period": "Jul 2024 to Mar 2026, Greater Noida", "title": "Senior Software Engineer",
+      "highlights": [
+        "Architected ASP.NET Core REST APIs and microservices, improving backend throughput by 40% and reducing latency.",
+        "Led SonarQube adoption across .NET and React codebases, reducing technical debt by 25%.",
+        "Automated business workflows with background services and integration-driven processing.",
+        "Partnered with UK-based product teams in Agile sprints to ship housing-sector applications."
+      ]
+    },
+    {
+      "company": "Coforge", "period": "Nov 2021 to Jul 2024, Greater Noida", "title": "Software Engineer",
+      "highlights": [
+        "Developed and maintained C# and ASP.NET Core modules for high-load applications, contributing to 99.9% uptime targets.",
+        "Delivered REST APIs used by 10,000+ end users across several UK housing portals.",
+        "Worked with frontend teams to tighten API contracts and improve responsiveness."
+      ]
+    }
+  ],
+  "education": "B.Tech, Electrical, Electronics and Communications Engineering, SRMS CET Bareilly, 2020",
+  "skills": [
+    { "group": "Languages and frameworks", "items": "C#, .NET Core, ASP.NET Core, REST APIs, Microservices, React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Three.js" },
+    { "group": "Cloud and data", "items": "Azure App Services, Azure Functions, Blob Storage, Application Insights, Service Bus, Cosmos DB, SQL, PostgreSQL, Drizzle ORM, Cloudflare Workers, Cloudflare D1" },
+    { "group": "AI and automation", "items": "Copilot Studio, Microsoft AI Foundry, Bot Services, Workflow Automation" },
+    { "group": "Tools and practices", "items": "Git, Visual Studio, Postman, SonarQube, xUnit, MSTest, Agile and Scrum, CI/CD" }
+  ]
+}

@@ -57283,3 +57283,10 @@ frontend/build/static/js/main.b01d8582.js.LICENSE.txt
 frontend/build/static/js/main.b01d8582.js.map
 /.vs
 /frontend/node_modules/.cache
+
+frontend/build/
+venv/
+__pycache__/
+
+# test screenshots
+design/*.png
